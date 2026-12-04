@@ -17,9 +17,9 @@ jobs:
 
       - id: check
         run: |
-          if [ -d "roles/EXAMPLE_ROLE" ]; then
+          if [ -d "roles/linux_os_updates" ]; then
             echo "bootstrapped=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::roles/EXAMPLE_ROLE still present - this is the raw template, not a bootstrapped collection. Skipping lint/syntax-check. Run ./bootstrap.sh to activate real checks."
+            echo "::notice::roles/linux_os_updates still present - this is the raw template, not a bootstrapped collection. Skipping lint/syntax-check. Run ./bootstrap.sh to activate real checks."
           else
             echo "bootstrapped=true" >> "$GITHUB_OUTPUT"
           fi
@@ -58,10 +58,10 @@ jobs:
         # List every role directory under roles/ here.
         # Kept explicit (not auto-discovered) so a broken new role
         # doesn't silently fail to get tested if someone forgets to wire it up.
-        # Update this after running bootstrap.sh - replace EXAMPLE_ROLE
+        # Update this after running bootstrap.sh - replace linux_os_updates
         # with the real role name(s).
         role:
-          - EXAMPLE_ROLE
+          - linux_os_updates
     steps:
       - uses: actions/checkout@v7
 

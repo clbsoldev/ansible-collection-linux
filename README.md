@@ -1,6 +1,6 @@
-# clbsoldev.__COLLECTION_NAME__
+# clbsoldev.linux
 
-__COLLECTION_DESCRIPTION__
+Generic Linux base roles for the Collaboration Solution Development Environment
 
 Part of the [clbsoldev](https://github.com/clbsoldev) Collaboration
 Solution Development Environment Ansible collections.
@@ -9,7 +9,7 @@ Solution Development Environment Ansible collections.
 
 | Role | Description |
 |---|---|
-| [`__ROLE_NAME__`](roles/__ROLE_NAME__/README.md) | __ROLE_DESCRIPTION__ |
+| [`linux_os_updates`](roles/linux_os_updates/README.md) | Idempotent OS update management with reboot handling |
 
 ## Installation
 
@@ -17,7 +17,7 @@ Via `requirements.yml` in the consuming control-node repo:
 
 ```yaml
 collections:
-  - name: https://github.com/clbsoldev/ansible-collection-__COLLECTION_NAME__.git
+  - name: https://github.com/clbsoldev/ansible-collection-linux.git
     type: git
     version: v0.1.0
 ```
@@ -33,7 +33,7 @@ ansible-galaxy collection install -r requirements.yml
 ```yaml
 - hosts: all
   roles:
-    - role: clbsoldev.__COLLECTION_NAME__.__ROLE_NAME__
+    - role: clbsoldev.linux.linux_os_updates
 ```
 
 ## Development

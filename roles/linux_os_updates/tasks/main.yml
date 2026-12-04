@@ -1,0 +1,11 @@
+---
+- name: Assert required variables are defined
+  ansible.builtin.assert:
+    that:
+      - linux_os_updates_enabled is defined
+    fail_msg: "linux_os_updates requires linux_os_updates_enabled to be set"
+
+- name: TODO - replace with actual role logic
+  ansible.builtin.debug:
+    msg: "linux_os_updates placeholder task executed"
+  when: linux_os_updates_enabled | bool

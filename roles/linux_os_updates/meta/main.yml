@@ -1,8 +1,8 @@
 ---
 galaxy_info:
-  role_name: __ROLE_NAME__
+  role_name: linux_os_updates
   author: Florian Strunk
-  description: __ROLE_DESCRIPTION__
+  description: Idempotent OS update management with reboot handling
   company: clbsoldev
   license: MIT
   min_ansible_version: "2.15"

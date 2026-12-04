@@ -1,14 +1,14 @@
 ---
 ### GENERATED CONTENT - run ./bootstrap.sh after using this template ###
 namespace: clbsoldev
-name: __COLLECTION_NAME__          # e.g. "linux", "cisco_ios", "zabbix"
+name: linux          # e.g. "linux", "cisco_ios", "zabbix"
 # x-release-please-version
 version: 0.1.0
 readme: README.md
 authors:
   - Florian Strunk <strfl89@clb-sol.dev>
 
-description: __COLLECTION_DESCRIPTION__
+description: Generic Linux base roles for the Collaboration Solution Development Environment
 license:
   - MIT
 license_file: LICENSE
@@ -16,12 +16,12 @@ tags:
   # Galaxy requires at least one tag from its fixed category list:
   # application, cloud, database, eda, infrastructure, linux, monitoring,
   # networking, security, storage, tools, windows
-  - __COLLECTION_CATEGORY__
+  - linux
   - clbsoldev
 
-repository: https://github.com/clbsoldev/ansible-collection-__COLLECTION_NAME__
-issues: https://github.com/clbsoldev/ansible-collection-__COLLECTION_NAME__/issues
-documentation: https://github.com/clbsoldev/ansible-collection-__COLLECTION_NAME__/blob/main/README.md
+repository: https://github.com/clbsoldev/ansible-collection-linux
+issues: https://github.com/clbsoldev/ansible-collection-linux/issues
+documentation: https://github.com/clbsoldev/ansible-collection-linux/blob/main/README.md
 homepage: https://clb-sol.dev
 
 build_ignore:
