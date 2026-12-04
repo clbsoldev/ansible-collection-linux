@@ -1,17 +1,33 @@
-# linux_os_updates
+Role for OS Updates
+================================================
 
-Idempotent OS update management with reboot handling
+Role Name: os_update
 
-## Role Variables
+Supported OS
+------------
+* Debian based Systems
 
-| Variable | Default | Description |
-|---|---|---|
-| `linux_os_updates_enabled` | `true` | Enable/disable the role entirely |
+Requirements
+------------
+* Ansible User with OS Update priviledge
 
-## Example Playbook
+Role Variables
+--------------
+no Role Variables available
 
+Example Playbook
+----------------
 ```yaml
 - hosts: all
+  become: true
   roles:
-    - role: clbsoldev.linux.linux_os_updates
+    - linux_os_update
 ```
+
+License
+-------
+tbd
+
+Author Information
+------------------
+Florian Strunk

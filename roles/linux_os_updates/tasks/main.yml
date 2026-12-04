@@ -5,7 +5,30 @@
       - linux_os_updates_enabled is defined
     fail_msg: "linux_os_updates requires linux_os_updates_enabled to be set"
 
-- name: TODO - replace with actual role logic
+- name: Print System Information
   ansible.builtin.debug:
-    msg: "linux_os_updates placeholder task executed"
+    msg:
+      - "Hostname: {{ ansible_facts['nodename'] }}"
+      - "OS Family: {{ ansible_facts['os_family'] }}"
+      - "OS Version: {{ ansible_facts['distribution'] }} {{ ansible_facts['distribution_version'] }} ({{ ansible_facts['distribution_release'] }})"
+
+# 1. Wir prüfen beide Bedingungen: Enabled-Flag UND Fact-Guard
+- name: Run OS Upgrade
+  ansible.builtin.include_tasks: "{{ ansible_os_family | lower }}.yml"
+  when:
+    - linux_os_updates_enabled | bool
+    - _linux_os_upgrade_performed is undefined
+
+# 2. Information ausgeben, falls Upgrades deaktiviert sind (optional aber hilfreich)
+- name: Notice - Upgrades are disabled for this host
+  ansible.builtin.debug:
+    msg: "OS Updates are disabled via 'os_updates_enabled' variable."
+  when:
+    - not linux_os_updates_enabled | bool
+    - _linux_os_upgrade_performed is undefined
+
+# 3. Fact setzen (nur wenn enabled, damit manuelle spätere Runs nicht blockiert werden)
+- name: Mark OS as upgraded for this session
+  ansible.builtin.set_fact:
+    _linux_os_upgrade_performed: true
   when: linux_os_updates_enabled | bool
