@@ -1,0 +1,15 @@
+---
+- name: Configure APT proxy
+  ansible.builtin.template:
+    src: 99aptproxy.j2
+    dest: /etc/apt/apt.conf.d/99aptproxy
+    mode: '0644'
+    owner: root
+    group: root
+  when: linux_base_config_apt_proxy | length > 0
+
+- name: Remove APT proxy config if proxy variable is unset
+  ansible.builtin.file:
+    path: /etc/apt/apt.conf.d/99aptproxy
+    state: absent
+  when: linux_base_config_apt_proxy | length == 0

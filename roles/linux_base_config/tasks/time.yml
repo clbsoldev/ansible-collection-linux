@@ -1,0 +1,18 @@
+---
+- name: Ensure a supported time backend is selected
+  ansible.builtin.assert:
+    that:
+      - linux_base_config_time_backend in ['timesyncd', 'chrony', 'none']
+    fail_msg: "linux_base_config_time_backend must be one of: timesyncd, chrony, none"
+
+- name: Set system timezone
+  community.general.timezone:
+    name: "{{ linux_base_config_timezone }}"
+
+- name: Configure time sync via systemd-timesyncd
+  ansible.builtin.import_tasks: time_timesyncd.yml
+  when: linux_base_config_time_backend == "timesyncd"
+
+- name: Configure time sync via chrony
+  ansible.builtin.import_tasks: time_chrony.yml
+  when: linux_base_config_time_backend == "chrony"

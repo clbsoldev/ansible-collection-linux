@@ -1,0 +1,30 @@
+---
+- name: Ensure NetworkManager is installed
+  ansible.builtin.apt:
+    name: network-manager
+    state: present
+
+- name: Ensure NetworkManager is started and enabled
+  ansible.builtin.service:
+    name: NetworkManager
+    state: started
+    enabled: true
+
+- name: Check current /etc/resolv.conf symlink target
+  ansible.builtin.stat:
+    path: /etc/resolv.conf
+  register: linux_base_config_resolv_conf_stat
+
+- name: Remove stale systemd-resolved stub symlink for /etc/resolv.conf
+  ansible.builtin.file:
+    path: /etc/resolv.conf
+    state: absent
+  when:
+    - linux_base_config_resolv_conf_stat.stat.islnk is defined
+    - linux_base_config_resolv_conf_stat.stat.islnk
+    - linux_base_config_resolv_conf_stat.stat.lnk_source == '/run/systemd/resolve/stub-resolv.conf'
+
+- name: Remove systemd-resolved if present, to avoid two competing DNS managers
+  ansible.builtin.apt:
+    name: systemd-resolved
+    state: absent

@@ -1,0 +1,25 @@
+---
+- name: Ensure chrony is installed
+  ansible.builtin.apt:
+    name: chrony
+    state: present
+
+- name: Configure chrony
+  ansible.builtin.template:
+    src: chrony.conf.j2
+    dest: /etc/chrony/chrony.conf
+    mode: '0644'
+    owner: root
+    group: root
+  notify: Restart chrony
+
+- name: Ensure chrony is started and enabled
+  ansible.builtin.service:
+    name: chrony
+    state: started
+    enabled: true
+
+- name: Remove systemd-timesyncd if present, to avoid two competing time daemons
+  ansible.builtin.apt:
+    name: systemd-timesyncd
+    state: absent

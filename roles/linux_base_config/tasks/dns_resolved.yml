@@ -1,0 +1,33 @@
+---
+- name: Ensure systemd-resolved is installed
+  ansible.builtin.apt:
+    name: systemd-resolved
+    state: present
+
+- name: Configure systemd-resolved for DNS
+  ansible.builtin.template:
+    src: resolved.conf.j2
+    dest: /etc/systemd/resolved.conf
+    mode: '0644'
+    owner: root
+    group: root
+  notify: Restart systemd-resolved
+
+- name: Point /etc/resolv.conf to the systemd-resolved stub resolver
+  ansible.builtin.file:
+    src: /run/systemd/resolve/stub-resolv.conf
+    dest: /etc/resolv.conf
+    state: link
+    force: true
+  notify: Restart systemd-resolved
+
+- name: Ensure systemd-resolved is started and enabled
+  ansible.builtin.service:
+    name: systemd-resolved
+    state: started
+    enabled: true
+
+- name: Ensure NetworkManager is not competing for DNS management
+  ansible.builtin.apt:
+    name: network-manager
+    state: absent
