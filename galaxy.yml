@@ -24,6 +24,9 @@ issues: https://github.com/clbsoldev/ansible-collection-linux/issues
 documentation: https://github.com/clbsoldev/ansible-collection-linux/blob/main/README.md
 homepage: https://clb-sol.dev
 
+dependencies:
+  community.general: ">=8.0.0"
+
 build_ignore:
   - '*.tar.gz'
   - tests/output

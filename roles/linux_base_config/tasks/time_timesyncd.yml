@@ -1,0 +1,25 @@
+---
+- name: Ensure systemd-timesyncd is installed
+  ansible.builtin.apt:
+    name: systemd-timesyncd
+    state: present
+
+- name: Configure systemd-timesyncd for NTP
+  ansible.builtin.template:
+    src: timesyncd.conf.j2
+    dest: /etc/systemd/timesyncd.conf
+    mode: '0644'
+    owner: root
+    group: root
+  notify: Restart systemd-timesyncd
+
+- name: Ensure systemd-timesyncd is started and enabled
+  ansible.builtin.service:
+    name: systemd-timesyncd
+    state: started
+    enabled: true
+
+- name: Remove chrony if present, to avoid two competing time daemons
+  ansible.builtin.apt:
+    name: chrony
+    state: absent

@@ -1,0 +1,14 @@
+---
+- name: Ensure a supported DNS backend is selected
+  ansible.builtin.assert:
+    that:
+      - linux_base_config_dns_backend in ['resolved', 'networkmanager', 'none']
+    fail_msg: "linux_base_config_dns_backend must be one of: resolved, networkmanager, none"
+
+- name: Configure DNS via systemd-resolved
+  ansible.builtin.import_tasks: dns_resolved.yml
+  when: linux_base_config_dns_backend == "resolved"
+
+- name: Configure DNS via NetworkManager
+  ansible.builtin.import_tasks: dns_networkmanager.yml
+  when: linux_base_config_dns_backend == "networkmanager"

@@ -1,0 +1,3 @@
+[Time]
+NTP={{ linux_base_config_ntp_server | map(attribute='server') | join(' ') }}
+FallbackNTP=0.de.pool.ntp.org

@@ -1,0 +1,35 @@
+---
+# Default hostname value from inventory
+linux_base_config_hostname: "{{ inventory_hostname }}"
+
+# Time and network settings
+linux_base_config_timezone: "Europe/Berlin"
+
+# Global variables (stored here as role defaults)
+linux_base_config_name_servers:
+  - 1.1.1.1
+  - 8.8.8.8
+
+# Whether this role should manage DNS via systemd-resolved
+# Set to false on hosts where DNS is managed differently (e.g. dhcpcd, NetworkManager)
+linux_base_config_manage_dns: false
+
+# DNS backend to configure: "resolved", "networkmanager", or "none"
+# Use "none" on hosts where DNS is managed some other way and
+# should be left completely untouched by this role
+linux_base_config_dns_backend: "none"
+
+linux_base_config_domain_search:
+  - "example.com"
+
+# Time sync backend to configure: "timesyncd", "chrony", or "none"
+# Use "none" on hosts where time sync is managed some other way and
+# should be left completely untouched by this role
+linux_base_config_time_backend: "none"
+
+linux_base_config_ntp_server:
+  - { server: "0.de.pool.ntp.org", prefer: false }
+
+# APT proxy settings (disabled when linux_base_config_apt_proxy is empty)
+linux_base_config_apt_proxy: ""
+linux_base_config_apt_proxy_port: 3142

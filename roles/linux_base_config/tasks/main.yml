@@ -1,0 +1,20 @@
+---
+- name: Configure hostname
+  ansible.builtin.import_tasks: hostname.yml
+  tags:
+    - linux_base_config_hostname
+
+- name: Configure DNS
+  ansible.builtin.import_tasks: dns.yml
+  tags:
+    - linux_base_config_dns
+
+- name: Configure time settings
+  ansible.builtin.import_tasks: time.yml
+  tags:
+    - linux_base_config_time
+
+- name: Configure APT proxy
+  ansible.builtin.import_tasks: apt_proxy.yml
+  tags:
+    - linux_base_config_apt_proxy
