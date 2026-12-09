@@ -32,3 +32,12 @@
   ansible.builtin.set_fact:
     _linux_os_updates_performed: true
   when: linux_os_updates_enabled | bool
+
+# 4. Periodic unattended-upgrades behaviour is independent of the
+#    linux_os_updates_enabled dist-upgrade logic above - it's always applied
+#    so a host can have the nightly timer disabled/enabled regardless of
+#    whether this role also runs its own apt upgrade.
+- name: Configure unattended-upgrades
+  ansible.builtin.import_tasks: unattended_upgrades.yml
+  tags:
+    - linux_os_updates_unattended_upgrades

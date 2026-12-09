@@ -1,0 +1,4 @@
+// Managed by Ansible - role: linux_os_updates
+// Do not edit manually - changes will be overwritten
+APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Unattended-Upgrade "{{ '1' if linux_os_updates_unattended_upgrades_enabled | bool else '0' }}";

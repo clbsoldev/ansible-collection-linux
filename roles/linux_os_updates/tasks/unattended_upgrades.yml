@@ -1,0 +1,16 @@
+---
+# Soft toggle for the distro's own periodic unattended-upgrades mechanism.
+# This deliberately leaves the unattended-upgrades package installed and
+# only (re)writes /etc/apt/apt.conf.d/20auto-upgrades, so the host can still
+# be patched manually (e.g. `unattended-upgrade --debug`) even when the
+# nightly timer-driven run is turned off via
+# linux_os_updates_unattended_upgrades_enabled.
+- name: Configure unattended-upgrades periodic behaviour
+  become: true
+  ansible.builtin.template:
+    src: 20auto-upgrades.j2
+    dest: /etc/apt/apt.conf.d/20auto-upgrades
+    mode: "0644"
+    owner: root
+    group: root
+  when: ansible_facts['os_family'] == 'Debian'

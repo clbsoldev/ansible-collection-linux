@@ -3,3 +3,13 @@
 # NetBox Config Context. Deployment-specific values belong in group_vars /
 # NetBox, never hardcoded here (SSOT principle).
 linux_os_updates_enabled: true
+
+# Soft-disable for the distro's own nightly unattended-upgrades mechanism
+# (APT::Periodic::Unattended-Upgrade in /etc/apt/apt.conf.d/20auto-upgrades).
+# Defaults to true (upstream Debian default left untouched). Set to false in
+# group_vars/host_vars for hosts where patching must stay fully controlled by
+# this role's own run (e.g. public-facing systems), so unattended-upgrades
+# doesn't race with it and leave needrestart in a half-upgraded state between
+# runs. The unattended-upgrades package itself is left installed either way -
+# this only toggles the periodic timer behaviour, it does not purge anything.
+linux_os_updates_unattended_upgrades_enabled: true
