@@ -4,7 +4,7 @@
 # only (re)writes /etc/apt/apt.conf.d/20auto-upgrades, so the host can still
 # be patched manually (e.g. `unattended-upgrade --debug`) even when the
 # nightly timer-driven run is turned off via
-# linux_os_updates_unattended_upgrades_enabled.
+# linux_os_updates_unattended_enabled.
 - name: Configure unattended-upgrades periodic behaviour
   become: true
   ansible.builtin.template:

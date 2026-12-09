@@ -12,4 +12,4 @@ linux_os_updates_enabled: true
 # doesn't race with it and leave needrestart in a half-upgraded state between
 # runs. The unattended-upgrades package itself is left installed either way -
 # this only toggles the periodic timer behaviour, it does not purge anything.
-linux_os_updates_unattended_upgrades_enabled: true
+linux_os_updates_unattended_enabled: true
